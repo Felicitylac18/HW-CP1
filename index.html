@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feedback Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Page background that should NOT trigger form events -->
+  <div id="app">
+    <header class="container">
+      <h1>Customer Feedback</h1>
+      <p>Share your thoughts. Fields marked * are required.</p>
+    </header>
+
+    <main class="container grid">
+      <!-- LEFT: Form Card -->
+      <section class="card">
+        <h2 class="card-title">Feedback Form</h2>
+
+        <form id="feedback-form" novalidate>
+          <!-- Name -->
+          <div class="form-row">
+            <label for="name">Name *</label>
+            <input id="name"
+                   name="name"
+                   type="text"
+                   maxlength="60"
+                   autocomplete="name"
+                   aria-describedby="name-help name-count"
+                   data-tooltip="Please enter your full name."
+                   required />
+            <div class="row-meta">
+              <small id="name-help" class="help">Up to 60 characters.</small>
+              <small id="name-count" class="count">0/60</small>
+            </div>
+            <div class="error" data-error-for="name" aria-live="polite"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-row">
+            <label for="email">Email *</label>
+            <input id="email"
+                   name="email"
+                   type="email"
+                   maxlength="100"
+                   autocomplete="email"
+                   aria-describedby="email-help email-count"
+                   data-tooltip="We’ll only use this to contact you about your feedback."
+                   required />
+            <div class="row-meta">
+              <small id="email-help" class="help">Use a valid email format.</small>
+              <small id="email-count" class="count">0/100</small>
+            </div>
+            <div class="error" data-error-for="email" aria-live="polite"></div>
+          </div>
+
+          <!-- Comments -->
+          <div class="form-row">
+            <label for="comments">Comments *</label>
+            <textarea id="comments"
+                      name="comments"
+                      rows="5"
+                      maxlength="500"
+                      aria-describedby="comments-help comments-count"
+                      data-tooltip="Tell us what went well or what we can improve."
+                      required></textarea>
+            <div class="row-meta">
+              <small id="comments-help" class="help">Up to 500 characters.</small>
+              <small id="comments-count" class="count">0/500</small>
+            </div>
+            <div class="error" data-error-for="comments" aria-live="polite"></div>
+          </div>
+
+          <button type="submit" class="btn">Submit Feedback</button>
+        </form>
+      </section>
+
+      <!-- RIGHT: Dynamic Feedback Display -->
+      <section class="card">
+        <h2 class="card-title">Recent Feedback</h2>
+        <div id="feedback-display" class="stack" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared tooltip (shown/hidden by JS on mouseover/mouseout) -->
+  <div id="tooltip" role="tooltip" hidden></div>
+
+  <script src="cp_1.js"></script>
+</body>
+</html>
